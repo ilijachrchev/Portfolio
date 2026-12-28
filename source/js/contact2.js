@@ -116,7 +116,7 @@ define('contact2', (el, it) => {
   const T = bigword(stage, { max: 0.44, mid: true })
   if (live && !S.reduced && canGL() && /mouth|turn/.test(el.dataset.from || '')) word.style.visibility = 'hidden'
   // from: how the section before hands over. sparks: its last firework has already written the word
-  const from = live && !S.reduced && canGL() ? el.dataset.from || '' : ''; if (from) { el.style.marginTop = vhs(-100); el.style.zIndex = 4; el.style.background = 'none' }
+  const from = live && !S.reduced && canGL() ? el.dataset.from || '' : ''; if (from) { el.style.marginTop = vhs(-100); el.style.zIndex = 4; el.style.background = 'none'; el.style.pointerEvents = 'none' } // lying over the section before it must not take its clicks
   const opt = { alpha: true, premultipliedAlpha: true, antialias: false }
   let gl = null, gt = null, buf = null, flat = null, spots = null, vbS = null, nbuf = null
   // the portrait
@@ -248,7 +248,7 @@ define('contact2', (el, it) => {
       const has = scD.poll(), hasT = scT.poll()
       if (!q.vis || W < 2) { if (from && stage.__w && !q.vis) { stage.__w = 0; stage.style.visibility = 'hidden'; stage.style.background = 'none'; stage.style.pointerEvents = 'none'; clear() } return } // left in one jump: nothing of it may stay behind
       const vh = S.vh; let u = live ? q.rel / vh : 9; const dt = S.dt, still = S.reduced, dead = scD.dead
-      if (from) { const w = u < (turn ? -1 : -0.30) ? 0 : u < 0 ? 1 : 2; if (w !== stage.__w) { stage.__w = w; stage.style.visibility = w ? 'visible' : 'hidden'; stage.style.background = w === 2 ? '' : 'none'; stage.style.pointerEvents = w === 2 ? '' : 'none'; if (w === 2) stage.style.transform = ''; else if (!w) clear() } if (w === 1) stage.style.transform = `translate3d(0,${(u * vh).toFixed(1)}px,0)`; if (!w) return }
+      if (from) { const w = u < (turn ? -1 : -0.30) ? 0 : u < 0 ? 1 : 2; if (w !== stage.__w) { stage.__w = w; stage.style.visibility = w ? 'visible' : 'hidden'; stage.style.background = w === 2 ? '' : 'none'; stage.style.pointerEvents = w === 2 ? 'auto' : 'none'; if (w === 2) stage.style.transform = ''; else if (!w) clear() } if (w === 1) stage.style.transform = `translate3d(0,${(u * vh).toFixed(1)}px,0)`; if (!w) return }
       if (live) u = run(u) // from here on everything is on the clock that finishes what it began
       // the title stands, turns into dots, and the dots take off
       const p = live && !from ? clamp((u + 0.72) / 0.88) : 1, ready = has && spots, swapA = near || turn ? (ready ? 1 : 0) : ready ? seg(u, 0.10, 0.15) : 0, mor = near || turn ? 1 : seg(u, 0.14, 0.94), ze = near ? seg(u, -0.04, 0.96, E.io2) : turn ? seg(u, 0.35, 1.0, E.io2) : 1, ZZ = turn ? ((u < 0 && (beside(el, -1) || {}).__cam || {}).k || k) / k : near ? Math.exp((1 - ze) * Math.log(ZN)) : 1, cm = turn && u < 0 ? (beside(el, -1) || {}).__cam : null, hX = cm ? cm.x : near ? lerp(W / 2, hx + MX * k, ze) - MX * k * ZZ : hx, hY = cm ? cm.y : near ? lerp(H / 2, hy + MY * k, ze) - MY * k * ZZ : hy
