@@ -1,0 +1,67 @@
+import { TAU, clamp, lerp } from './core.js'
+
+// Tools to build the places of the town out of corners. Every corner: place, normal, colour, stuff.
+export const KS = 10 // numbers for one corner
+export const STUFF = { matte: 0, gloss: 1, metal: 2, lamp: 3, glow: 4, glass: 5, water: 6, leaf: 7, night: 8, out: 9, pic: 10 } // lamp: shines at night. glow: always. night: a window that is lit in the evening. out: only there from the outside. pic: a piece of the painted sheet, its colour is the place on the sheet
+export const rgb = h => (Array.isArray(h) ? h : [1, 3, 5].map(i => (parseInt(h.slice(i, i + 2), 16) / 255) ** 2.2))
+export const INK = { cream: '#F4EBDC', white: '#FFFFFF', sand: '#E2D3BA', stone: '#CFC2AE', navy: '#0B1437', night: '#1B2A66', blue: '#1D3BFF', sky: '#A9B9FF', ice: '#D9E1FF', burg: '#6E1028', wine: '#8E1C3B', rose: '#D9536F', pink: '#F2B6C0', skin: '#E6B48E', wood: '#A9714E', dark: '#2A3260', steel: '#5B6690', gold: '#E4B45C' }
+
+export const M4 = { // turn and move, as sixteen numbers, column after column
+  id: () => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1],
+  mul(a, b) { const r = new Array(16); for (let c = 0; c < 4; c++) for (let i = 0; i < 4; i++) { let v = 0; for (let k = 0; k < 4; k++) v += a[k * 4 + i] * b[c * 4 + k]; r[c * 4 + i] = v } return r },
+  of({ x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, s = 1, sx = s, sy = s, sz = s } = {}) { const [a, b] = [Math.cos(rx), Math.sin(rx)], [c, d] = [Math.cos(ry), Math.sin(ry)], [e, f] = [Math.cos(rz), Math.sin(rz)]; // first around z, then x, then y
+    const R = [[c * e + d * b * f, -c * f + d * b * e, d * a], [a * f, a * e, -b], [-d * e + c * b * f, d * f + c * b * e, c * a]]; return [R[0][0] * sx, R[1][0] * sx, R[2][0] * sx, 0, R[0][1] * sy, R[1][1] * sy, R[2][1] * sy, 0, R[0][2] * sz, R[1][2] * sz, R[2][2] * sz, 0, x, y, z, 1] },
+  pt: (m, p) => [0, 1, 2].map(i => m[i] * p[0] + m[4 + i] * p[1] + m[8 + i] * p[2] + m[12 + i]),
+}
+const nz = v => { const m = Math.hypot(...v) || 1; return v.map(k => k / m) }, cr = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], sub = (a, b) => a.map((v, i) => v - b[i])
+
+// ---- closed lines in a plane, against the clock. every point knows which way is out
+export const normals = P => P.map((p, i) => { const a = P[(i + P.length - 1) % P.length], b = P[(i + 1) % P.length], d = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(...d) || 1; return [d[1] / l, -d[0] / l] })
+export const grow = (P, o) => { const n = normals(P); return P.map((p, i) => [p[0] + n[i][0] * o, p[1] + n[i][1] * o]) }
+export const circle = (r, n = 32, cx = 0, cy = 0, ry = r) => [...Array(n)].map((_, i) => [cx + Math.cos(i / n * TAU) * r, cy + Math.sin(i / n * TAU) * ry])
+export const rrect = (w, h, r, k = 7, cx = 0, cy = 0) => { const P = []; r = Math.min(r, w / 2, h / 2); for (const [sx, sy, a0] of [[1, 1, 0], [-1, 1, 1], [-1, -1, 2], [1, -1, 3]]) for (let i = 0; i <= k; i++) { const a = (a0 + i / k) * Math.PI / 2; P.push([cx + sx * (w / 2 - r) + Math.cos(a) * r, cy + sy * (h / 2 - r) + Math.sin(a) * r]) } return P }
+// the same line with n points, evenly spaced, starting on the right
+export const even = (P, n) => { const L = [0], m = P.length; for (let i = 0; i < m; i++) L.push(L[i] + Math.hypot(P[(i + 1) % m][0] - P[i][0], P[(i + 1) % m][1] - P[i][1])); const T = L[m]; let j = 0; return [...Array(n)].map((_, k) => { const s = k / n * T; while (L[j + 1] < s) j++; const f = (s - L[j]) / (L[j + 1] - L[j] || 1), a = P[j], b = P[(j + 1) % m]; return [lerp(a[0], b[0], f), lerp(a[1], b[1], f)] }) }
+// points of a line seen from a middle, one for every direction. two lines made this way fit onto each other
+export const rays = (P, n, cx = 0, cy = 0) => [...Array(n)].map((_, k) => { const a = k / n * TAU, d = [Math.cos(a), Math.sin(a)]; let best = 0; for (let i = 0; i < P.length; i++) { const p = P[i], q = P[(i + 1) % P.length], ax = p[0] - cx, ay = p[1] - cy, bx = q[0] - cx, by = q[1] - cy, ex = bx - ax, ey = by - ay, det = d[0] * ey - d[1] * ex; if (Math.abs(det) < 1e-9) continue; const t = (ax * ey - ay * ex) / det, u = (ax * d[1] - ay * d[0]) / det; if (t > best && u >= -1e-6 && u <= 1 + 1e-6) best = t } return [cx + d[0] * best, cy + d[1] * best] })
+
+export class Kit {
+  constructor() { this.v = []; this.m = M4.id(); this.c = [1, 1, 1]; this.k = 0 }
+  ink(c, k) { this.c = rgb(INK[c] || c); if (k !== undefined) this.k = typeof k === 'string' ? STUFF[k] : k; return this }
+  in(o, f) { const m = this.m; this.m = M4.mul(m, Array.isArray(o) ? o : M4.of(o)); f(this); this.m = m; return this }
+  put(p, n) { const m = this.m; this.v.push(m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12], m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13], m[2] * p[0] + m[6] * p[1] + m[10] * p[2] + m[14], m[0] * n[0] + m[4] * n[1] + m[8] * n[2], m[1] * n[0] + m[5] * n[1] + m[9] * n[2], m[2] * n[0] + m[6] * n[1] + m[10] * n[2], ...this.c, this.k) }
+  tri(a, b, c, na, nb, nc) { if (!na) na = nz(cr(sub(b, a), sub(c, a))); this.put(a, na); this.put(b, nb || na); this.put(c, nc || na); return this }
+  quad(a, b, c, d, n) { n = n || nz(cr(sub(b, a), sub(d, a))); this.tri(a, b, c, n); this.tri(a, c, d, n); return this }
+  // a painted face: lower left, lower right, upper right, upper left, and the piece of the sheet: left, top, right, bottom (0 to 1)
+  pic(a, b, c, d, [u0, v0, u1, v1], n) { const C = this.c, K = this.k, N = n || nz(cr(sub(b, a), sub(d, a))), P = (p, u, v) => { this.c = [u, v, 0]; this.put(p, N) }; this.k = STUFF.pic; P(a, u0, v1); P(b, u1, v1); P(c, u1, v0); P(a, u0, v1); P(c, u1, v0); P(d, u0, v0); this.c = C; this.k = K; return this }
+  box(x0, x1, y0, y1, z0, z1) { const q = (a, b, c, d, n) => this.quad(a, b, c, d, n); q([x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1], [0, 0, 1]); q([x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0], [0, 0, -1]); q([x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [1, 0, 0]); q([x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0], [-1, 0, 0]); q([x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0], [0, 1, 0]); q([x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], [0, -1, 0]); return this }
+  cube(x, y, z, w, h, d) { return this.box(x - w / 2, x + w / 2, y, y + h, z - d / 2, z + d / 2) }
+  // a skin over a grid. f(u, v) is a place, u and v from 0 to 1. wrap: the last column is the first one again
+  skin(f, nu, nv, wrap = false) {
+    const P = []; for (let j = 0; j <= nv; j++) { const r = []; for (let i = 0; i <= nu; i++) r.push(f(i / nu, j / nv)); P.push(r) } const at = (i, j) => P[clamp(j, 0, nv)][wrap ? (i + nu) % nu : clamp(i, 0, nu)]
+    const Nn = P.map((r, j) => r.map((p, i) => { let u = sub(at(i + 1, j), at(i - 1, j)), w = sub(at(i, j + 1), at(i, j - 1)); if (Math.hypot(...u) < 1e-6) { const q = j < nv / 2 ? Math.min(nv, j + 1) : Math.max(0, j - 1); u = sub(at(i + 1, q), at(i - 1, q)) } return nz(cr(u, w)) }))
+    for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = P[j][i], b = P[j][i + 1], c = P[j + 1][i + 1], d = P[j + 1][i], A = Nn[j][i], B = Nn[j][wrap ? (i + 1) % nu : i + 1], C = Nn[j + 1][wrap ? (i + 1) % nu : i + 1], D = Nn[j + 1][i]; this.tri(a, b, c, A, B, C); this.tri(a, c, d, A, C, D) } return this
+  }
+  ball(x, y, z, r, o = {}) { const { sx = 1, sy = 1, sz = 1, nu = 14, nv = 9, v0 = 0, v1 = 1 } = o; return this.skin((u, v) => { const a = u * TAU, b = (lerp(v0, v1, v) - 0.5) * Math.PI; return [x + Math.cos(a) * Math.cos(b) * r * sx, y + Math.sin(b) * r * sy, z - Math.sin(a) * Math.cos(b) * r * sz] }, nu, nv, true) }
+  // around the upright line through x z. P: radius, height
+  turn(x, z, P, k = 18, soft = false) { const N = P.map((p, i) => { const f = (a, b) => { const d = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(...d) || 1; return [d[1] / l, -d[0] / l] }; if (!soft) return null; const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)]; return f(a, b) }); for (let j = 0; j < P.length - 1; j++) { const [r0, y0] = P[j], [r1, y1] = P[j + 1], d = [r1 - r0, y1 - y0], l = Math.hypot(...d) || 1, n0 = N[j] || [d[1] / l, -d[0] / l], n1 = N[j + 1] || [d[1] / l, -d[0] / l]; for (let i = 0; i < k; i++) { const a = i / k * TAU, b = (i + 1) / k * TAU, Q = (t, r, y) => [x + Math.cos(t) * r, y, z - Math.sin(t) * r], n = (t, q) => [Math.cos(t) * q[0], q[1], -Math.sin(t) * q[0]]; this.tri(Q(a, r0, y0), Q(b, r0, y0), Q(b, r1, y1), n(a, n0), n(b, n0), n(b, n1)); this.tri(Q(a, r0, y0), Q(b, r1, y1), Q(a, r1, y1), n(a, n0), n(b, n1), n(a, n1)) } } return this }
+  rod(x, z, r, y0, y1, k = 10, r1 = r) { return this.turn(x, z, [[0, y0], [r, y0], [r1, y1], [0, y1]], k) }
+  // a pipe along points
+  pipe(P, r, k = 8, ends = true) {
+    const n = P.length, T = P.map((p, i) => nz(sub(P[Math.min(n - 1, i + 1)], P[Math.max(0, i - 1)]))); let u = Math.abs(T[0][1]) > 0.9 ? [1, 0, 0] : [0, 1, 0]; const R = P.map((p, i) => { const a = nz(cr(u, T[i])), b = cr(T[i], a); u = b; return [a, b] }), rr = i => (typeof r === 'function' ? r(i / (n - 1)) : r), at = (i, j) => { const a = j / k * TAU, [x, y] = R[i], q = [0, 1, 2].map(m => x[m] * Math.cos(a) + y[m] * Math.sin(a)); return [P[i].map((v, m) => v + q[m] * rr(i)), q] }
+    for (let i = 0; i < n - 1; i++) for (let j = 0; j < k; j++) { const [a, A] = at(i, j), [b, B] = at(i, j + 1), [c, C] = at(i + 1, j + 1), [d, D] = at(i + 1, j); this.tri(a, b, c, A, B, C); this.tri(a, c, d, A, C, D) } if (ends) for (const [i, s] of [[0, -1], [n - 1, 1]]) for (let j = 0; j < k; j++) this.tri(P[i], at(i, j)[0], at(i, j + 1)[0], T[i].map(v => v * s)); return this
+  }
+  beam(p, q, w = 0.02, h = w) { const d = nz(sub(q, p)), a = nz(cr(Math.abs(d[1]) > 0.95 ? [1, 0, 0] : [0, 1, 0], d)), b = cr(d, a), C = (o, i, j) => o.map((v, k) => v + a[k] * i * w / 2 + b[k] * j * h / 2); for (const [i, j, k, m] of [[-1, -1, 1, -1], [1, -1, 1, 1], [1, 1, -1, 1], [-1, 1, -1, -1]]) this.quad(C(p, i, j), C(q, i, j), C(q, k, m), C(p, k, m), nz([0, 1, 2].map(t => a[t] * (i + k) + b[t] * (j + m)))); this.quad(C(p, -1, -1), C(p, 1, -1), C(p, 1, 1), C(p, -1, 1), d.map(v => -v)); this.quad(C(q, -1, -1), C(q, 1, -1), C(q, 1, 1), C(q, -1, 1), d); return this }
+  // a profile led along a closed line that lies in the plane of x and y (or flat on the ground, up = true). Q: out, deep
+  lead(P, Q, o = {}) {
+    const N = normals(P), n = P.length, up = o.up, W = (p, z) => (up ? [p[0], z, -p[1]] : [p[0], p[1], z]), S = Q.map((q, j) => { const f = (a, b) => { const d = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(...d) || 1; return [d[1] / l, -d[0] / l] }; if (!o.soft) return null; const c = o.closed, m = Q.length - (c ? 1 : 0); return f(Q[c ? (j - 1 + m) % m : Math.max(0, j - 1)], Q[c ? (j + 1) % m : Math.min(Q.length - 1, j + 1)]) }), s = o.flip ? -1 : 1
+    for (let j = 0; j < Q.length - 1; j++) { const d = [Q[j + 1][0] - Q[j][0], Q[j + 1][1] - Q[j][1]], l = Math.hypot(...d) || 1, h = [d[1] / l, -d[0] / l], n0 = S[j] || h, n1 = S[j + 1] || h; for (let i = 0; i < n; i++) { const k = (i + 1) % n, at = (a, q) => W([P[a][0] + N[a][0] * q[0], P[a][1] + N[a][1] * q[0]], q[1]), nn = (a, q) => W([N[a][0] * q[0] * s, N[a][1] * q[0] * s], q[1] * s); const A = at(i, Q[j]), B = at(k, Q[j]), C = at(k, Q[j + 1]), D = at(i, Q[j + 1]); this.tri(A, B, C, nn(i, n0), nn(k, n0), nn(k, n1)); this.tri(A, C, D, nn(i, n0), nn(k, n1), nn(i, n1)) } } return this
+  }
+  fill(P, z, o = {}) { const c = o.at || [P.reduce((a, p) => a + p[0], 0) / P.length, P.reduce((a, p) => a + p[1], 0) / P.length], W = p => (o.up ? [p[0], z, -p[1]] : [p[0], p[1], z]), n = o.up ? [0, o.back ? -1 : 1, 0] : [0, 0, o.back ? -1 : 1]; for (let i = 0; i < P.length; i++) this.tri(W(c), W(P[i]), W(P[(i + 1) % P.length]), n); return this }
+  // the plate between two lines with the same number of points
+  ring(A, B, z, o = {}) { const n = o.up ? [0, 1, 0] : [0, 0, o.back ? -1 : 1], W = p => (o.up ? [p[0], z, -p[1]] : [p[0], p[1], z]); for (let i = 0; i < A.length; i++) { const k = (i + 1) % A.length; this.quad(W(A[i]), W(A[k]), W(B[k]), W(B[i]), n) } return this }
+  // a solid body with round edges: a line pulled to a depth
+  slab(P, z0, z1, r = 0, o = {}) { const k = r ? 3 : 0, Q = [], h = z1 - z0; r = Math.min(r, h / 2); for (let i = 0; i <= k; i++) { const a = k ? i / k * Math.PI / 2 : 1; Q.push(r ? [-r + Math.sin(a) * r, z0 + r - Math.cos(a) * r] : [0, z0]) } for (let i = 0; i <= k; i++) { const a = k ? i / k * Math.PI / 2 : 0; Q.push(r ? [-r + Math.cos(a) * r, z1 - r + Math.sin(a) * r] : [0, z1]) } this.lead(P, Q, { ...o, soft: r > 0 }); const T = r ? grow(P, -r) : P; if (o.top !== false) this.fill(T, z1, o); if (o.bottom) this.fill(T, z0, { ...o, back: true }); return this }
+  man(x, z, coat = 'blue', o = {}) { const s = o.s || 1, y = o.y || 0; this.in({ x, y, z, s, ry: o.ry || 0 }, () => { this.ink(o.legs || 'navy', 0).turn(0, 0, [[0, 0], [0.0125, 0], [0.0145, 0.036]], 9).ink(coat).turn(0, 0, [[0.0150, 0.034], [0.0185, 0.050], [0.0165, 0.066], [0.005, 0.073]], 9, true).ink(o.skin || 'skin').ball(0, 0.083, 0, 0.0125, { nu: 9, nv: 6 }).ink(o.hair || '#2B1B14').ball(0, 0.0865, -0.0015, 0.0128, { nu: 9, nv: 5, v0: 0.42 }); if (o.hat) this.ink(o.hat, 1).ball(0, 0.0875, 0, 0.0148, { nu: 9, nv: 5, v0: 0.5 }).ink(o.hat, 1).turn(0, 0, [[0, 0.0870], [0.0185, 0.0868], [0.0185, 0.0885], [0, 0.0890]], 10); if (o.arm) { this.ink(coat, 0); for (const [a, b] of o.arm) this.beam([a[0] * 0.55, 0.060, a[2] * 0.3], a, 0.0075); void 0 } }); return this }
+  get data() { return new Float32Array(this.v) }
+}
