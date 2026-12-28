@@ -19,7 +19,7 @@ Then open http://localhost:3000. It rebuilds while you edit, reload the page to 
 | Styles | `source/css` |
 | Code | `source/js`, `site.js` lists the sections |
 | Pictures and video | `website/assets` |
-| Small icon, link preview | `website/icon.svg`, `website/preview.jpg` |
+| Small icon, link preview | `website/icon.svg`, `website/card.jpg` |
 
 ## Online
 
