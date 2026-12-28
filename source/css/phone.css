@@ -1,0 +1,138 @@
+/* phones and tablets held upright, second round (27 Dec): every section laid out for them, not just made smaller */
+@media (max-width:820px){
+/* hackathons: two rows of two, everything stands on the same lines */
+.hk{--r1:200px;--rh:calc((100vh - 74px - 16vw - var(--r1))/2);--bh:calc(var(--rh) - 98px)}
+.hk .sv{--sw:calc(50vw - 26px);width:var(--sw)}
+.hk .v1,.hk .v3{left:20px}.hk .v2,.hk .v4{left:calc(50% + 6px)}
+.hk .v1,.hk .v2{top:var(--r1)}.hk .v3,.hk .v4{top:calc(var(--r1) + var(--rh))}
+.hk .sv .sv-b{display:flex;align-items:flex-end;height:var(--bh);width:max-content}
+.hk .sv-b img{height:100%;width:auto}.hk .v2 .sv-b img{height:86%}.hk .v4 .sv-b img{height:88%}
+.hk .sv .sv-t{width:auto;max-width:none;padding-top:10px!important;gap:3px;font-size:13px}
+.hk .sv .sv-t b{font-size:20px;white-space:normal;text-wrap:balance}
+.hk .sv .sv-t .k{padding:0}
+.hk .sv .sv-t .won{font-size:14px;letter-spacing:-.018em;line-height:1.2;padding-top:3px!important;white-space:normal}
+}
+@media (max-width:820px) and (max-height:720px) and (max-aspect-ratio:1/1),(max-width:699px) and (max-height:720px) and (max-aspect-ratio:8/5){.hk{--r1:154px}}
+@media (max-width:381px){.hk .won i{display:none}}
+/* a tablet: the words stand next to the things */
+@media (min-width:680px) and (max-width:1100px) and (max-aspect-ratio:9/10){
+.hk{--bh:min(calc(var(--rh) - 40px),23vw)}
+.hk .sv{display:flex;align-items:center;gap:16px}
+.hk .sv .sv-t{padding-top:0!important}
+}
+.won i{font-style:normal}
+
+/* the boards in the town */
+.opl{color:inherit;text-decoration:none}
+@media (max-width:820px){
+.pinfo .when{white-space:nowrap;letter-spacing:-.012em}
+.pinfo{gap:10px 10px}
+/* open source: the names are the links, so the wall of bricks gets room */
+.wallc .plinks{display:none}
+.wallc .pmeta{column-gap:12px}
+.wallc .pmeta .when{font-size:13px}
+.wallc .pdesc .body{display:block;padding-top:.12em}
+.pdesc.two p{padding-left:24px}
+.pdesc.two .lead2{display:inline-block;font-size:16px;padding:3px 0!important;position:relative}
+.pdesc.two .opl::before{content:"";position:absolute;inset:-7px -14px -7px -24px}
+.pdesc.two .opl::after{content:"";display:inline-block;width:.46em;height:.46em;margin:0 0 .14em .5em;border:solid currentColor;border-width:1.8px 1.8px 0 0;transform:rotate(45deg)}
+.pdesc.two .sw{top:.48em}
+.wl{top:20px;bottom:98px}
+.bk{width:calc(100%/9.5);height:calc(100%/9);border-width:1.5px;border-radius:4px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.28),inset 0 -2px 0 rgba(0,0,0,.22)}
+.bk:nth-child(n){margin-left:0}
+.bk:nth-child(18n+10){margin-left:calc(100%/19)}
+.wl-n{bottom:12px;min-height:72px;align-items:center}
+.wl-n .tk{font-size:58px}
+.wl-n .lead2{font-size:15px;line-height:1.24}
+.wl-n .body{font-size:13.4px;white-space:nowrap}
+}
+
+@media (max-width:820px){
+.wallc .won,.send .won{white-space:nowrap}
+/* studies: the heading ends before the sun and the stars */
+.st .s1 .lead,.st .s2 .lead{max-width:12.4em;text-wrap:balance}
+.st .s1 .body,.st .s2 .body{max-width:30em;text-wrap:balance}
+.st .s1 .gr,.st .s2 .gr{top:238px}
+.st .facts dd{text-wrap:balance}
+}
+@media (max-width:374px){.send .lk{padding-left:13px!important;padding-right:13px!important}.wallc .pmeta{column-gap:9px}.wallc .won{font-size:15px}}
+
+@media (max-width:820px){
+/* contact: the invitation stays above my hair */
+/* footer: no folding line through the title */
+.fs .ft-l.h{display:none}
+}
+@media (max-width:820px) and (max-height:639px) and (max-aspect-ratio:1/1),(max-width:699px) and (max-height:639px) and (max-aspect-ratio:8/5){.fs .ft-main{row-gap:9px;top:76px}.fs .ft-main .ft-h{font-size:min(13.7vw,13vh);white-space:nowrap}.fs .ft-main .ft-h br{display:none}}
+/* narrow and tall: the second sentence about the hackathons would lie under the first badge. On the narrowest phones the headings are a size smaller, so they end before the sun */
+@media (max-width:419px) and (max-aspect-ratio:1/1){.hk .tx .body span{display:none}}
+@media (max-width:359px) and (max-aspect-ratio:1/1) and (min-height:640px){.hk .tx .lead,.st :is(.s1,.s2) .lead{font-size:20px}}
+/* underwater on tall phones: the big title hangs right above the number, so the small line over the number goes */
+@media (max-width:599px) and (max-aspect-ratio:1/1) and (min-height:740px){.cv-n .k{display:none}.cv-n .tk{font-size:70px}}
+/* the walk on every phone: the hills come up to the middle of the page, so the words stay short on tall phones too. In a wider window the title takes one line */
+@media (max-width:599px) and (max-aspect-ratio:1/1) and (min-height:740px){
+.fs .ft-h{font-size:min(20.6vw,11.4vh)}
+.fs .ft-main{row-gap:12px;top:82px}
+.fs .ft-p>p:first-child{display:none}
+.fs .ft-b{padding-top:2px!important}
+.fs .ft-main .ft-col{grid-column:1/-1;line-height:1.55}
+.fs .ft-main .ft-col ul{display:flex;flex-wrap:wrap;column-gap:18px}
+.fs .ft-main .ft-col+.ft-col{margin-top:-8px}
+}
+@media (max-width:599px) and (min-aspect-ratio:61/100) and (max-aspect-ratio:1/1){.fs .ft-main{row-gap:9px;top:76px}.fs .ft-main .ft-h{font-size:min(13.7vw,13vh);white-space:nowrap}.fs .ft-main .ft-h br{display:none}}
+@media (min-width:600px) and (max-width:1100px) and (max-aspect-ratio:9/10){
+.cv-n .k{display:none}
+}
+@media (min-width:600px) and (max-width:699px) and (max-aspect-ratio:9/10){
+.fs .ft-main .ft-h{font-size:min(13.7vw,13vh);white-space:nowrap}.fs .ft-main .ft-h br{display:none}
+.fs .ft-main .ft-b{padding-top:12px!important}
+.fs .ft-main .ft-col{grid-column:1/-1;line-height:1.5}
+.fs .ft-main .ft-col ul{display:flex;flex-wrap:wrap;column-gap:18px}
+.fs .ft-main .ft-col+.ft-col{margin-top:-8px}
+}
+@media (min-width:700px) and (max-width:1100px) and (max-aspect-ratio:9/10){
+.fs .ft-main{grid-template-columns:minmax(0,1fr) auto auto;column-gap:22px;row-gap:14px;top:88px}
+.fs .ft-main .ft-h{font-size:min(13.7vw,13vh);white-space:nowrap}.fs .ft-main .ft-h br{display:none}
+.fs .ft-main .ft-p{grid-column:1;font-size:16px}.fs .ft-p>p:first-child{display:block}
+.fs .ft-main .ft-b{flex-wrap:nowrap;gap:8px;padding-top:12px!important}
+.fs .ft-main .ft-btn{padding:0 15px;font-size:14.5px;white-space:nowrap}
+.fs .ft-main .ft-col,.fs .ft-main .ft-col+.ft-col{grid-column:auto;font-size:15px;line-height:1.62;margin:0;padding-top:.1em}
+.fs .ft-main nav ul{columns:1}.fs .ft-main .ft-col ul{display:block}
+.fs .ft-p>p:first-child{text-wrap:balance}
+}
+@media (min-width:900px) and (max-width:1100px) and (max-aspect-ratio:9/10){.fs .ft-main nav ul{columns:2;column-gap:20px}}
+
+/* the small planet on a phone: the logos stand next to the address, so the names of the places have the sky for themselves */
+@media (max-width:598px) and (max-aspect-ratio:1/1){
+.fs .fp-top{margin-top:-24px}
+.fs .fp-top .fb-id+nav+.fb-col{position:absolute;right:-11px;top:85px;padding:0}
+.fs .fp-top .fb-id+nav+.fb-col ul{display:flex}
+:is(.fs,[data-ic^="foot"]) .fp-top .fb-id+nav+.fb-col a.so{width:42px;height:44px;justify-content:center}
+:is(.fs,[data-ic^="foot"]) .fp-top .fb-id+nav+.fb-col a.so svg{width:21px;height:21px}
+:is(.fs,[data-ic^="foot"]) .fp-top .fb-id+nav+.fb-col a.so span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+
+/* the first screen: the lists a size larger, no word left alone on a line */
+@media (max-width:820px){
+.hwl{font-size:min(13.2px,3.25vw)}
+.hws p{font-size:13.8px;text-wrap:balance}
+.hwp{padding-top:18px;padding-bottom:17px}
+}
+@media (max-width:820px) and (max-height:599px) and (max-aspect-ratio:1/1),(max-width:699px) and (max-height:599px) and (max-aspect-ratio:8/5){.hwl{font-size:13.6px;line-height:1.34}.hws p{font-size:14px;line-height:1.26}}
+
+/* links in the footer and my name in the bar: more room for a thumb, nothing moves */
+@media (max-width:820px){
+.fs :is(.ft-col,.fb-col) li a{position:relative}
+.fs :is(.ft-col,.fb-col) li a::before{content:"";position:absolute;inset:-9px -8px}
+}
+
+/* the town at night: the last number stands on dark ground, not on lit windows */
+@media (max-width:820px){.open-e::before{content:"";position:absolute;z-index:-1;left:-24px;right:-24px;top:-70px;bottom:-12vh;background:linear-gradient(rgba(35,33,92,0),rgba(35,33,92,.80) 34%,rgba(33,31,88,.93) 62%,rgba(33,31,88,.96))}}
+/* a tablet: the number moves up to the words, so the town starts under it */
+@media (min-width:600px) and (max-width:1100px) and (max-aspect-ratio:9/10){.open-n{top:150px}}
+
+/* touch: a brick tells what it was, and its title opens it */
+.wl-n .opl::after{content:"";display:inline-block;width:.42em;height:.42em;margin:0 0 .16em .45em;border:solid currentColor;border-width:1.8px 1.8px 0 0;transform:rotate(45deg)}
+.wl-n .opl{position:relative}.wl-n .opl::before{content:"";position:absolute;inset:-10px -10px -26px}
+/* open source on narrow phones: the title of a brick keeps its arrow on the line, and nothing touches the edge of the sheet */
+@media (max-width:381px) and (min-height:640px) and (max-aspect-ratio:1/1){.wl-n .lead2{font-size:14px}}
+@media (max-width:359px) and (min-height:640px) and (max-aspect-ratio:1/1){.wl-n .lead2{font-size:13.2px}.wl-n .body{font-size:12.4px}.wallc .won{font-size:14px}.wallc .pmeta{column-gap:7px}}
