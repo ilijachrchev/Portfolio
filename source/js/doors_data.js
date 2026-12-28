@@ -1,20 +1,22 @@
-// what is behind the doors: name, line, place in the picture (x, y, width, height), color of its room. written by blend/doors/art9.py, do not change by hand
+// what is behind the doors: name, line, place in the picture (x, y, width, height), color of its room. the first twelve are the letters of my name, in this order
 import GH from '../data/github.json'
 export const AW = 2048, AH = 3496
 export const TALL = [
   ["IAESTE", "I lead LC Koper, a team of 10 volunteers.", [1536, 0, 256, 1024]],
-  ["Leading", "A technical team of 5 at GDG on Campus Primorska.", [0, 0, 512, 1024]],
+  ["Quantum computing", "Where my interest is moving.", [0, 0, 512, 1024]],
   ["Infinity", "An 8 that lay down. Founding engineer at 8x.", [1792, 0, 256, 1024]],
   ["Java", "I searched 5 million Ethereum wallets for wash trading. 229 seconds down to 64.", [512, 0, 512, 1024]],
   ["Agents", "I build them with the Claude API and MCP servers.", [1024, 0, 512, 1024]],
   ["Commits", GH.total.toLocaleString("en-US") + " contributions on GitHub in the last year.", [0, 1024, 256, 512]],
   ["Handball", "Seven seasons at RK Mladost, four years on the youth national team.", [256, 1024, 256, 512]],
-  ["Radar", "We saw floods through the clouds. Most Local Impact, NASA Space Apps.", [512, 1024, 256, 512]],
   ["Computer science", "Final year at the University of Primorska.", [768, 1024, 256, 512]],
   ["Hackathons", "Four hackathons, two awards.", [1024, 1024, 256, 512]],
+  ["Leading", "A technical team of 5 at GDG on Campus Primorska.", [1792, 1024, 256, 512]],
   ["Erasmus+", "One semester in Valencia, next to a full time job.", [1280, 1024, 256, 512]],
   ["Visibility", "Our model tells divers how clear the sea will be. Second place, FAMNIT Hackathon.", [1536, 1024, 256, 512]]
 ]
+// the letters open by themselves in this order, one story after the other: quantum first
+export const TOUR = [1, 6, 4, 11, 0, 8, 3, 10, 2, 9, 5, 7]
 export const SMALL = [
   ["Still loading", "He only wants to finish his coffee.", [0, 1536, 340, 340], "burg"],
   ["Escrow payouts", "The money waits until the work is done. Karma.", [340, 1536, 340, 340], "burg"],
@@ -36,7 +38,6 @@ export const SMALL = [
   ["Five languages", "Macedonian, Serbian, Slovene, English and some Spanish.", [1700, 2216, 340, 340], "cream"],
   ["Bogdanci", "My home town. The first wind park of the country stands there.", [0, 2556, 340, 340], "sky"],
   ["Clients and users", "I talk to them myself.", [340, 2556, 340, 340], "cream"],
-  ["Quantum computing", "Where my interest is moving.", [680, 2556, 340, 340], "navy"],
   ["A bug", "I do my own QA.", [1020, 2556, 340, 340], "sky"]
 ]
 export const WORDS = [

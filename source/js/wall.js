@@ -1,7 +1,7 @@
 import { S, define, clamp, damp, E, seg, caps, rng } from './core.js'
 import { opening, SCREEN, all, raw, pre, less, up, one, square, over, NOI, BOXV } from './opening.js'
 import { band, CREAM, NAVY, SKY } from './band.js'
-import { AW, AH, TALL, SMALL, WORDS } from './doors_data.js'
+import { AW, AH, TALL, TOUR, SMALL, WORDS } from './doors_data.js'
 
 // The first screen: a wall of painted tiles. The loading page turns around tile by tile, behind it are the hills of Sintra in cobalt, I come off the wall, and on the
 // way down everything falls. The tiles hide doors: every letter of my name is one, made of whole tiles, with a small lit room and a story behind it.
@@ -152,7 +152,7 @@ define('herosecret', (el, it) => {
       const n = Math.max(1, Math.ceil(real / 0.008)), dh = real / n, ready = !inn && p < 0.03, at_ = ready && near ? hit(q.px, q.py) : null
       // ---- nobody there: a letter opens by itself and tells its story. every third time a gust of wind runs through all the doors
       const kept = G.find(d => d.stay); if (kept && st && clk - (kept.since || 0) > 9 && !wide) kept.stay = false // a tapped room stays open long enough to read it
-      if (ready && st && !wide) { idle = at_ || (kept && kept.stay) || (near && q.idle < 2.6) ? 0 : idle + h; if (gust > -9) { gust += h; if (gust > 3.2) gust = -9 } else if (idle > (turns ? 1.5 : 0.5) && !auto) { if (turns % 4 === 3) { gust = 0; turns++ } else { const c = G.filter(d => d.let && d !== pick); pick = turns ? c[Math.floor(Math.random() * c.length)] : G[1]; auto = { d: pick, t: 0 }; turns++ } } if (auto) { auto.t += h; if (auto.t > 3.3 || (near && q.idle < 0.4)) { auto = null; idle = 0 } } } else { auto = null; gust = -9 }
+      if (ready && st && !wide) { idle = at_ || (kept && kept.stay) || (near && q.idle < 2.6) ? 0 : idle + h; if (gust > -9) { gust += h; if (gust > 3.2) gust = -9 } else if (idle > (turns ? 1.5 : 0.5) && !auto) { if (turns % 4 === 3) { gust = 0; turns++ } else { const n = turns - Math.floor((turns + 1) / 4); pick = G.find(d => d.let && d.id === TOUR[n % TOUR.length]); auto = { d: pick, t: 0 }; turns++ } } if (auto) { auto.t += h; if (auto.t > 3.3 || (near && q.idle < 0.4)) { auto = null; idle = 0 } } } else { auto = null; gust = -9 }
       if (p > 0.03) { wide = false; for (const d of G) d.stay = d.wide = false }
       const cur = auto ? auto.d : at_ || G.find(d => d.stay) || null; if (!inn) tell(cur ? cur.word : wide ? HOUSE : HELLO)
       const most = inn ? 0 : 2.4 * (1 - seg(p, 0.012, 0.085)) // on the way down every door is shut before the first tile falls
