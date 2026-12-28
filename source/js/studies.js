@@ -17,6 +17,8 @@ const NAMES = ['v_mount', 'v_ktown', 'v_ksail', 'v_kbeach', 'him', 'cloud1', 'v_
 const KP = { p: hex('#F8F4EC'), w: hex('#A6BCF2'), i: hex('#1B39B4'), l: hex('#FFFFFF'), h: hex('#DCE6FF') }
 const VA = { p: hex('#F6EEE0'), w: hex('#E2AEB4'), i: hex('#74102C'), l: hex('#FFFFFF'), h: hex('#F3CDB8') }
 
+const SUN = hex('#8E1436') // the shirt of the one who sits is as red as the sun
+
 // big letters standing in the water: a white face, a hatched side, an outline
 const WORD = `in vec2 t,p; ${HEAD}
 uniform sampler2D uWd; uniform vec2 uPx; uniform vec4 uEx; uniform float uMode;
@@ -95,14 +97,14 @@ define('studies', (el, it) => {
   const cloud = (n, x, y, s) => { const q = Q[n]; R.layer(n, px(x), px(y), px(q[2] * U * s), px(q[3] * U * s), { far: 0.9, wash: 0.5, amb: 1.12 }) }
   const front = (n, edge) => { const q = Q[n], s = Math.max(1, (h - L.foot + 6) / ((q[1] + q[3] - edge) * U)); R.layer(n, px(X(q[0] * s)), px(L.foot + (q[1] - edge) * U * s), px(q[2] * U * s), px(q[3] * U * s), { wash: 0.7 }) }
   function koper(t, f) {
-    const mm = clamp(w / 390, 1, 2.1), sr = small ? 15 * mm : 34 * U * (L.tall ? 1.25 : 1), sx = w * (small ? 0.85 : 0.455), sy = small ? 104 + (mm - 1) * 12 : Math.max(L.hy - 292 * U, h * 0.20); R.out = F[0].f; R.begin(W, H, base(KP, f, t, { quiet: quiet(1), sunP: [px(sx), px(sy), px(sr), 1], sunC: [...hex('#8E1436'), 1] }))
+    const mm = clamp(w / 390, 1, 2.1), sr = small ? 15 * mm : 34 * U * (L.tall ? 1.25 : 1), sx = w * (small ? 0.85 : 0.455), sy = small ? 104 + (mm - 1) * 12 : Math.max(L.hy - 292 * U, h * 0.20); R.out = F[0].f; R.begin(W, H, base(KP, f, t, { quiet: quiet(1), sunP: [px(sx), px(sy), px(sr), 1], sunC: [...SUN, 1] }))
     const mt = L.tall ? -40 : 0, bx = (i, o) => { const q = Q.v_ksail, s = o.s, y = Y(o.y), x = ((t * o.v + o.x) % 1.3 + 1.3) % 1.3 - 0.15; return [px(x * w), px(y - q[3] * U * s), px(q[2] * U * s), px(q[3] * U * s)] }, boats = [{ x: 0.20, y: 24, v: 0.0021, s: 0.52 }, { x: 0.02, y: 12, v: 0.0013, s: 0.30 }]
     const tdx = L.tall ? w * 0.60 - X(170) : 0
     R.mirror(px(L.hy), px(L.hy + 330 * U), 0.02, V => { put('v_mount', { ...V, flip: px(L.hy), far: 0.8 }, mt); boats.forEach((o, i) => { const b = bx(i, o); R.layer('v_ksail', ...b, { ...V, flip: px(Y(o.y)) }) }); put('v_ktown', { ...V, flip: px(L.hy + 4 * U) }, tdx); letters(L.w1, 1, V) })
     R.sky(px(L.hy) + 2); const cw = Q.cloud1[2] * U * 1.35; cloud('cloud1', ((t * 0.0016 + 0.62) % 1.2) * (w + cw) - cw, L.hy - 268 * U, 1.35); cloud('cloud2', ((t * 0.0011 + 0.13) % 1.2) * (w + cw) - cw, L.hy - 292 * U, 1.2)
     put('v_mount', { far: 0.80, wash: 0.6 }, mt); put('v_ktown', {}, tdx); R.water(px(L.hy), H, 330); boats.forEach((o, i) => R.layer('v_ksail', ...bx(i, o), {})); letters(L.w1, 0)
     // he sits on the E and works
-    const q = Q.him, s = small ? 0.42 * mm : 1.23 * L.w1.cap / 270, e = L.w1.xs[4] + L.w1.fs * 0.045, fr = S.reduced ? 2 : Math.floor(t * 7.5) % 12, seat = [905 - q[0], 815 - q[1]]; R.layer('him', px(e - seat[0] * s + 13 * s), px(L.w1.top - seat[1] * s), px(q[2] * s), px(q[3] * s), { frame: fr, halo: 0 })
+    const q = Q.him, s = small ? 0.42 * mm : 1.23 * L.w1.cap / 270, e = L.w1.xs[4] + L.w1.fs * 0.045, fr = S.reduced ? 2 : Math.floor(t * 7.5) % 12, seat = [905 - q[0], 815 - q[1]]; R.layer('him', px(e - seat[0] * s + 13 * s), px(L.w1.top - seat[1] * s), px(q[2] * s), px(q[3] * s), { frame: fr, halo: 0, cloth: SUN })
     front('v_kbeach', 304)
   }
   function vale(t, f, go) {
