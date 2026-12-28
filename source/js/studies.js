@@ -17,7 +17,7 @@ const NAMES = ['v_mount', 'v_ktown', 'v_ksail', 'v_kbeach', 'him', 'cloud1', 'v_
 const KP = { p: hex('#F8F4EC'), w: hex('#A6BCF2'), i: hex('#1B39B4'), l: hex('#FFFFFF'), h: hex('#DCE6FF') }
 const VA = { p: hex('#F6EEE0'), w: hex('#E2AEB4'), i: hex('#74102C'), l: hex('#FFFFFF'), h: hex('#F3CDB8') }
 
-const SUN = hex('#8E1436') // the shirt of the one who sits is as red as the sun
+const SUN = hex('#8E1436'), STARS = hex('#1D3BFF') // the shirt of the one who sits is as red as the sun, the one who walks is as blue as the stars
 
 // big letters standing in the water: a white face, a hatched side, an outline
 const WORD = `in vec2 t,p; ${HEAD}
@@ -113,10 +113,10 @@ define('studies', (el, it) => {
     R.mirror(px(L.hy), px(L.hy + 330 * U), 0.02, V => { put('v_far', { ...V, flip: px(L.hy), far: 0.6 }, dx); put('v_arts', { ...V, flip: px(L.hy + 7 * U) }, dx); letters(L.w2, 1, V) })
     R.sky(px(L.hy) + 2); const cw = Q.cloud2[2] * U * 1.3; cloud('cloud2', ((t * 0.0013 + 0.20) % 1.2) * (w + cw) - cw, L.hy - 312 * U, 1.3); cloud('cloud1', ((t * 0.0017 + 0.78) % 1.2) * (w + cw) - cw, L.hy - 250 * U, 1.1)
     // twelve stars where the sun was
-    { const mm2 = clamp(w / 390, 1, 2.1), p = M[1], u = p.u, cx = w * (small ? 0.865 : 0.51), cy = small ? 106 + (mm2 - 1) * 12 : Math.max(L.hy - 305 * U, h * 0.195), ra = small ? 31 * mm2 : 74 * U, rs = small ? 6.6 * mm2 : 13.5 * U; R.use(p, [W, H], [0, 0]); gl.uniform4f(u.uC, 0, 0, 1, 1); gl.uniform3f(u.cB, ...hex('#1D3BFF')); for (let i = 0; i < 12; i++) { const a = i / 12 * 2 * PI + (S.reduced ? 0 : t * 0.035), r = rs * (1 + 0.03 * Math.sin(t * 1.3 + i * 2.1)); gl.uniform1f(u.uRa, px(r)); gl.uniform4f(u.uR, px(cx + Math.sin(a) * ra - r), px(cy - Math.cos(a) * ra - r), px(r * 2), px(r * 2)); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4) } }
+    { const mm2 = clamp(w / 390, 1, 2.1), p = M[1], u = p.u, cx = w * (small ? 0.865 : 0.51), cy = small ? 106 + (mm2 - 1) * 12 : Math.max(L.hy - 305 * U, h * 0.195), ra = small ? 31 * mm2 : 74 * U, rs = small ? 6.6 * mm2 : 13.5 * U; R.use(p, [W, H], [0, 0]); gl.uniform4f(u.uC, 0, 0, 1, 1); gl.uniform3f(u.cB, ...STARS); for (let i = 0; i < 12; i++) { const a = i / 12 * 2 * PI + (S.reduced ? 0 : t * 0.035), r = rs * (1 + 0.03 * Math.sin(t * 1.3 + i * 2.1)); gl.uniform1f(u.uRa, px(r)); gl.uniform4f(u.uR, px(cx + Math.sin(a) * ra - r), px(cy - Math.cos(a) * ra - r), px(r * 2), px(r * 2)); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4) } }
     put('v_far', { far: 0.62, wash: 0.5 }, dx); put('v_arts', { wash: 0.75 }, dx); R.water(px(L.hy), H, 330); letters(L.w2, 0); front('v_vfront', 341)
     // he walks along the edge of the pool, one step for every bit of scrolling
-    const q = Q.stud, s = small ? 0.25 * clamp(w / 390, 1, 2.1) : 0.50 * L.w2.cap / 270, step = 1.253 * 190 * s, x = lerp(-0.12, 1.10, go) * w, fr = ((Math.floor(x / step * 16) % 16) + 16) % 16; R.layer('stud', px(x + q[0] * s), px(L.foot + 40 * U + q[1] * s), px(q[2] * s), px(q[3] * s), { frame: fr, halo: 2.2 })
+    const q = Q.stud, s = small ? 0.25 * clamp(w / 390, 1, 2.1) : 0.50 * L.w2.cap / 270, step = 1.253 * 190 * s, x = lerp(-0.12, 1.10, go) * w, fr = ((Math.floor(x / step * 16) % 16) + 16) % 16; R.layer('stud', px(x + q[0] * s), px(L.foot + 40 * U + q[1] * s), px(q[2] * s), px(q[3] * s), { frame: fr, halo: 2.2, ink: STARS, tint: KP.w })
   }
   // ---- tiles ---------------------------------------------------------------------------
   const build = () => {
