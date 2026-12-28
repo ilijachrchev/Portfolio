@@ -21,8 +21,14 @@ export function popup(el, o = {}) {
     others().forEach(n => { n.inert = on }); const root = $('[data-ic-root]'); root && root.classList.toggle('asking', on) // the outer one: in the full page every section still sits in the root of its own board
     if (S.scroller) $$('[data-ic-inner] section[data-ic]').forEach(n => { if (n !== el) n.inert = on })
   }
+  // the stage may be on its way out already, with the next section pushing it up. the form only opens on a stage that fills the screen
+  const settle = quick => {
+    const s = S.scroller, it = el.__ic; if (!s || !it || S.reduced || !it.h) return; const r = s.getBoundingClientRect(), z = r.height / s.offsetHeight || 1, top = (el.getBoundingClientRect().top - r.top) / z + s.scrollTop, a = s.scrollTop, to = clamp(a, top, Math.max(top, top + el.offsetHeight - stage.offsetHeight)); if (Math.abs(to - a) < 0.5) return
+    const t0 = performance.now(), go = () => { if (api.state === 'shut') return; const t = quick ? 1 : clamp((performance.now() - t0) / 480); s.scrollTop = a + (to - a) * (1 - (1 - t) ** 3); if (t < 1) requestAnimationFrame(go) }; go()
+  }
+  addEventListener('resize', () => { if (api.state !== 'shut') setTimeout(() => api.state !== 'shut' && settle(true), 120) })
   api.open = fast => {
-    if (api.state !== 'shut') return; last = document.activeElement; if (S.reduced && S.scroller && el.__ic) S.scroller.scrollTop = el.__ic.top; lock(true); box.hidden = false; form.inert = false; state('open'); if (fast) box.classList.add('fast'); void box.offsetWidth; box.classList.add('on'); tally(); o.enter && o.enter(fast)
+    if (api.state !== 'shut') return; last = document.activeElement; if (S.reduced && S.scroller && el.__ic) S.scroller.scrollTop = el.__ic.top; lock(true); box.hidden = false; form.inert = false; state('open'); settle(fast); if (fast) box.classList.add('fast'); void box.offsetWidth; box.classList.add('on'); tally(); o.enter && o.enter(fast)
     if (!fast) setTimeout(() => { const f = $('[data-first]', box); f && !S.coarse && api.state === 'open' && f.focus({ preventScroll: true }) }, S.reduced ? 0 : 750)
   }
   api.close = () => {
