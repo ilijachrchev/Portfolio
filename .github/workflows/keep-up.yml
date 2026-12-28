@@ -1,0 +1,31 @@
+# Every hour: takes over the endorsements I accepted. Once a day: my new contributions on GitHub, so the town grows.
+# Only if something changed it is saved here, and that puts the website online again. Asking the database every hour also keeps it awake.
+name: Keep up
+on:
+  schedule:
+    - cron: '17 * * * *'
+    - cron: '43 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: keep-up
+jobs:
+  keep-up:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node source/wall.mjs
+      - name: The town, once a day
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '43 3 * * *'
+        run: node source/github.mjs
+      - name: Save what changed
+        run: |
+          git diff --quiet -- source/data && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Keep the town and the wall up to date' -- source/data
+          git push
