@@ -1,0 +1,12 @@
+/* the bar: words in the middle, and the pill they turn into */
+.bar{pointer-events:none}.nv{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}.nv-pad,.nv-full{position:absolute;pointer-events:none}.nv-pad{pointer-events:auto;border-radius:24px}
+.nav-links a,.bar .menu-btn{position:absolute;left:0;top:0;white-space:nowrap;text-decoration:none;will-change:transform;line-height:1.1}
+.nav-links a::before{content:"";position:absolute;inset:-14px -13px}
+.nav-links i{display:inline-block;font-style:normal;transition:translate .45s cubic-bezier(.3,1.9,.5,1),rotate .45s cubic-bezier(.3,1.9,.5,1)}
+.nav-links a:focus-visible{outline-offset:7px;border-radius:12px}
+.bar :is(a,.menu-btn){font:400 21px/1.1 Tanker,Impact,sans-serif;letter-spacing:.022em;text-transform:uppercase}
+@media (hover:hover){.nav-links a:hover i:nth-child(odd){translate:0 -2.5px;rotate:-5deg}.nav-links a:hover i:nth-child(even){translate:0 1.5px;rotate:5deg}}
+.lying .nv-pad{border-radius:24px}
+@media (prefers-reduced-motion:reduce){.nav-links i{transition:none}}
+.nv-pill{filter:drop-shadow(0 3px 10px rgba(11,20,55,.26))}
+.lying .nav-links{display:none!important}
