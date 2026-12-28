@@ -1,0 +1,8 @@
+/* Projects as a city */
+.tip.hud{left:32px;top:auto;bottom:34px;transform:translateY(16px) scale(.96);transform-origin:0 100%;padding:12px 18px 13px;border-radius:12px;font-size:16px;gap:12px;transition:opacity .25s,transform .5s cubic-bezier(.3,1.5,.5,1)}
+.tip.hud.in{transform:none}
+.tip.hud b{font-size:34px;color:#F4EBDC;text-transform:uppercase}
+.open-e{position:absolute;left:32px;bottom:7vh;color:#F4EBDC;opacity:0;visibility:hidden;z-index:2;pointer-events:none}
+.open-e .tk{font-size:clamp(84px,15.5vw,270px);line-height:.84!important;padding-bottom:.13em!important;font-variant-numeric:tabular-nums}
+.open .open-e .lead2{color:#F4EBDC;padding-top:.55em;font-size:clamp(18px,1.7vw,30px);font-weight:600}
+@media (max-width:820px){.tip.hud{left:20px;bottom:26px}.tip.hud b{font-size:28px}.open-e{left:20px;right:20px;bottom:9vh}.open-e .tk{font-size:27vw}}
