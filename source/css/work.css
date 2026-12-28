@@ -12,7 +12,7 @@
 .wks .c4 .word,.wks .c1 .word{bottom:58px}
 .wks .kinds{bottom:58px;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) minmax(0,1.1fr)}
 .wks .c4 .lead a{color:inherit;text-decoration-thickness:.07em;text-underline-offset:.14em;pointer-events:auto}
-@media (min-width:821px){.wks .n1 .body{max-width:none;white-space:nowrap}}
+@media (min-width:1280px) and (min-height:500px){.wks .n1 .body{max-width:none;white-space:nowrap}}
 /* the revenue is under NDA: a solid bar as wide as three digits */
 .nda{display:inline-flex;align-items:baseline;white-space:nowrap}
 .nda i{display:block;width:1.12em;height:.74em;margin:0 .06em;background:currentColor;border-radius:.03em}
