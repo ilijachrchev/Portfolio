@@ -17,7 +17,7 @@ const NAMES = ['v_mount', 'v_ktown', 'v_ksail', 'v_kbeach', 'him', 'cloud1', 'v_
 const KP = { p: hex('#F8F4EC'), w: hex('#A6BCF2'), i: hex('#1B39B4'), l: hex('#FFFFFF'), h: hex('#DCE6FF') }
 const VA = { p: hex('#F6EEE0'), w: hex('#E2AEB4'), i: hex('#74102C'), l: hex('#FFFFFF'), h: hex('#F3CDB8') }
 
-const HAIR = hex('#0B1437'), SUN = hex('#8E1436'), STARS = hex('#1D3BFF') // the shirt of the one who sits is as red as the sun, the one who walks is as blue as the stars
+const SUN = hex('#8E1436'), STARS = hex('#1D3BFF') // the shirt of the one who sits is as red as the sun, the one who walks is as blue as the stars
 
 // big letters standing in the water: a white face, a hatched side, an outline
 const WORD = `in vec2 t,p; ${HEAD}
@@ -104,7 +104,7 @@ define('studies', (el, it) => {
     R.sky(px(L.hy) + 2); const cw = Q.cloud1[2] * U * 1.35; cloud('cloud1', ((t * 0.0016 + 0.62) % 1.2) * (w + cw) - cw, L.hy - 268 * U, 1.35); cloud('cloud2', ((t * 0.0011 + 0.13) % 1.2) * (w + cw) - cw, L.hy - 292 * U, 1.2)
     put('v_mount', { far: 0.80, wash: 0.6 }, mt); put('v_ktown', {}, tdx); R.water(px(L.hy), H, 330); boats.forEach((o, i) => R.layer('v_ksail', ...bx(i, o), {})); letters(L.w1, 0)
     // he sits on the E and works
-    const q = Q.him, s = small ? 0.42 * mm : 1.23 * L.w1.cap / 270, e = L.w1.xs[4] + L.w1.fs * 0.045, fr = S.reduced ? 2 : Math.floor(t * 7.5) % 12, seat = [905 - q[0], 815 - q[1]]; R.layer('him', px(e - seat[0] * s + 13 * s), px(L.w1.top - seat[1] * s), px(q[2] * s), px(q[3] * s), { frame: fr, halo: small ? 2.6 : 3, cloth: SUN, hair: HAIR })
+    const q = Q.him, s = small ? 0.42 * mm : 1.23 * L.w1.cap / 270, e = L.w1.xs[4] + L.w1.fs * 0.045, fr = S.reduced ? 2 : Math.floor(t * 7.5) % 12, seat = [905 - q[0], 815 - q[1]]; R.layer('him', px(e - seat[0] * s + 13 * s), px(L.w1.top - seat[1] * s), px(q[2] * s), px(q[3] * s), { frame: fr, halo: 0, cloth: SUN })
     front('v_kbeach', 304)
   }
   function vale(t, f, go) {
