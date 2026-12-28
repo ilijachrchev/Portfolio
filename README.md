@@ -1,98 +1,42 @@
-# 🌐 Ilija Chrchev – Personal Portfolio
+# Ilija Chrchev, portfolio
 
-**Modern, responsive, and animated portfolio built with Next.js and Tailwind CSS.**
-Showcasing my projects, volunteering work and etc. All in one minimal site.
+`source` is what the site is built from.
+`website` is what goes online: the pictures and fonts, and the page itself once it is built.
 
-🔗 **Live Site:** [https://ilijachrchev.com](https://ilijachrchev.com)
+## Run it
 
----
+    npm install
+    npm start
 
-## 🚀 Overview
+Then open http://localhost:3000. It rebuilds while you edit, reload the page to see it.
+`npm run build` writes the site into `website` again.
 
-This portfolio reflects who I am as a computer science student and developer in Slovenia. It’s **built to be clear, interactive, and easy to explore.**
+## Where things are
 
-Built to be more than just a “resume site,” it features:
+| What | Where |
+| --- | --- |
+| Words | `source/html`, one file per section |
+| Styles | `source/css` |
+| Code | `source/js`, `site.js` lists the sections |
+| Pictures and video | `website/assets` |
+| Small icon, link preview | `website/icon.svg`, `website/preview.jpg` |
 
-* ⚡ **Full dark/light mode system**
-* ✨ **Smooth animations on scroll**
-* 💬 **Live endorsement system** (real-time updates)
-* 🧩 **Dynamic project cards** 
-* 🫱‍🫲 **Volunteer & organization showcase** 
-* 📱 **Fully responsive**
+## Online
 
----
+Every change on `main` goes live on https://ilijachrchev.com by itself. Vercel builds it with the settings in `vercel.json`.
 
-## 🛠️ Tech Stack
+- **GitHub number and town:** they use my real contributions, saved in `source/data/github.json`.
+- **Endorsements:** the form sends the words to my database at Supabase, where nobody else can read them (`supabase/migrations`). It mails me a link, the link opens a page with a yes button, and only then the words are for everybody. Whoever wrote them gets no mail. To take one down again, empty its `accepted_at` in the table `private.wall`. The mail needs one secret in the Vault of the Supabase project, `RESEND_API_KEY`. Without it nothing is lost: the words are saved, and the mails go out once the key is there. On this computer the form only pretends.
+- **Every hour** `.github/workflows/keep-up.yml` takes over the endorsements I accepted, and once a day my new contributions. They are saved in `source/data`, so the wall stays as it is even if the database is gone one day.
+- **The loading screen** comes first and runs on its own: `source/js/boot.js` and `source/html/loader.html` stand in the page itself, `source/js/load.js` hands over to the first screen. Keep other work out of it.
 
-**Frontend:**
+## The old site
 
-* Next.js 14
-* React
-* Tailwind CSS 4
-* Framer Motion
+`old` is the portfolio that was online until December 2026. Nothing in it is built or served. `old/BACKUP.md` says how to bring it back.
 
-**Backend & Data:**
+## Licences
 
-* Supabase (endorsements)
-* Node.js / Next API routes
-
-**Tools:**
-
-* Git & GitHub
-* Figma
-* Visual Studio Code
-
----
-
-## ⚙️ Features
-
-| Feature                            | Description                                                                   |
-| ---------------------------------- | ----------------------------------------------------------------------------- |
-| 🎨 **Theming**                     | Seamless dark/light mode switch with custom gradients and subtle depth.       |
-| 🧠 **Smart Animations**            | Motion-based reveals on scroll for a smooth, professional UX.                 |
-| 💬 **Endorsements System**         | Real-time comments from peers or collaborators with moderation support.       |
-| 🕴️ **Organizations Section**      | Highlights volunteering, tutoring, and community work in a clean card layout. |
-| 🔗 **Accessibility & Performance** | 100+ Lighthouse score, optimized for readability.                   |
-
----
-
-## 📂 Project Structure
-
-```bash
-├── public/             # assets
-├── components/         # all UI components
-├── sections/           # all sections
-├── app/                # the router
-├── lib/                # utils
-└── README.md           # you are here
-```
-
----
-
-## 🧩 How to Run Locally
-
-```bash
-git clone https://github.com/ilijachrchev/portfolio.git
-cd portfolio
-npm install
-npm run dev
-```
-
-Visit [http://localhost:3000](http://localhost:3000)
-
----
-
-## 🤝 Contributing
-
-Suggestions are welcome, feel free to open an issue or pull request.
-For endorsements, please use the live site form.
-
----
-
-## 📬 Contact
-
-* **Portfolio:** [ilijachrchev.com](https://ilijachrchev.com)
-* **Email:** [ilijachrchev@gmail.com](mailto:ilijachrchev@gmail.com)
-* **LinkedIn:** [linkedin.com/in/ilijachrchev](https://linkedin.com/in/ilijachrchev)
-
----
+- Tanker: ITF Free Font License. My own website may use it, but the file may not be passed on, so it is not in this repository. `source/tanker.mjs` gets it from Fontshare at the first build.
+- Geist, Geist Mono and Fraunces (the loading number): SIL Open Font License.
+- Lenis (smooth scrolling) and Bootstrap Icons (logos): MIT.
+- Underwater photo: NEOM on Unsplash.
