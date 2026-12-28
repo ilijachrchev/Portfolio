@@ -1,0 +1,43 @@
+/* work, newest first */
+.wks{font-family:'Geist',system-ui,sans-serif}
+.wk{contain:none!important;overflow:visible!important;will-change:transform}
+.wk-panel{background:#6E1028;visibility:hidden;will-change:transform}
+.job{position:absolute;top:0;width:46vw;font-size:clamp(14px,1.04vw,19px);visibility:hidden;will-change:transform;--a:#8FA8FF;--b:#C6CEEA;color:#fff}
+.job p,.job h3{margin:0}
+.job h3{font-size:clamp(58px,9.2vw,176px);line-height:.90!important;font-weight:400;padding:.10em 0 .06em;color:#F4EBDC}
+.job .jl{display:block;overflow:hidden;white-space:nowrap;padding:.03em 0 .02em}
+.job .jl i{display:inline-block;width:.2em}
+.j1{left:11vw;margin-top:-15.4vw}
+.wks .c1 .gr{width:min(25em,27vw)}
+.wks .c4 .word,.wks .c1 .word{bottom:58px}
+.wks .kinds{bottom:58px;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) minmax(0,1.1fr)}
+.wks .c4 .lead a{color:inherit;text-decoration-thickness:.07em;text-underline-offset:.14em;pointer-events:auto}
+@media (min-width:821px){.wks .n1 .body{max-width:none;white-space:nowrap}}
+/* the revenue is under NDA: a solid bar as wide as three digits */
+.nda{display:inline-flex;align-items:baseline;white-space:nowrap}
+.nda i{display:block;width:1.12em;height:.74em;margin:0 .06em;background:currentColor;border-radius:.03em}
+/* the two L of HANDBALL are the posts of a goal, a little further apart than letters usually are */
+.post{margin-left:.17em}
+.goal{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2;fill:none}
+@media (max-width:820px) and (max-aspect-ratio:1/1),(max-width:699px) and (max-aspect-ratio:8/5){
+.job{width:auto;font-size:15px}.job h3{font-size:clamp(52px,15.5vw,88px)}
+.j1{left:58px;right:12px;margin-top:calc(-25vw - 216px)}
+.wks .c1 .gr{width:auto}
+.wks .c4 .word{bottom:44px}
+.wks .nums .body{text-wrap:balance}
+.wks .kinds{top:227px;bottom:auto;gap:18px 18px;font-size:14.5px;line-height:1.3}
+.wks .kinds .k{padding-bottom:.3em}
+.wks .kinds>div:nth-child(n){display:block}.wks .kinds .mask+.mask+.mask{display:block;padding-top:.3em}
+.wks .notes li.later>div{opacity:.72!important}}
+@media (max-width:820px) and (max-height:720px) and (max-aspect-ratio:1/1),(max-width:699px) and (max-height:720px) and (max-aspect-ratio:8/5){.wks .kinds{top:207px;gap:15px 18px}}
+.job .jl{width:max-content}
+.hk{contain:none!important}
+.hk .word{bottom:46px}
+.hk .orbit,.hk .satellite{will-change:transform}
+/* the shadow the ball throws on the wall */
+.shade{position:absolute;left:0;top:0;width:320px;height:320px;z-index:5;border-radius:50%;background:radial-gradient(closest-side,rgba(26,2,11,.95) 0,rgba(26,2,11,.9) 46%,rgba(26,2,11,0) 100%);visibility:hidden;pointer-events:none;will-change:transform,opacity}
+.guest{position:absolute;inset:0;z-index:7;pointer-events:none}
+/* no graphics on this computer: the field of users is a flat print */
+.nogl [data-plot]{background:linear-gradient(90deg,#1D3BFF,#8FA8FF 50%,#F4EBDC);-webkit-mask:radial-gradient(circle,#000 41%,transparent 47%) 0 0/8px 8px;mask:radial-gradient(circle,#000 41%,transparent 47%) 0 0/8px 8px}
+
+.wks .notes li>div{transition:opacity .5s}.wks .notes li.later>div{opacity:.6!important}.wks .notes li{pointer-events:auto}
