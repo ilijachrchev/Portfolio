@@ -10,7 +10,7 @@
 .ot-w blockquote{margin:0;overflow-wrap:anywhere;font-size:calc(clamp(24px,min(2.7vw,5.8vh),54px)*var(--l,1));line-height:1.22;font-weight:600;letter-spacing:-.024em;color:#F8F0E3;text-wrap:pretty}
 .ot-i{display:inline-block;will-change:transform,opacity}
 .ot-sig{height:clamp(96px,min(11vw,19vh),190px)}
-.ot-w .by p{margin:-.9em 0 0;font-size:clamp(17px,1.35vw,24px);font-weight:500;color:#EFCFD5}
+.ot-w .by p{margin:-.9em 0 0;font-size:clamp(17px,1.35vw,24px);font-weight:500;color:#EFCFD5}.ot-w .by a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}.ot-w .by a:hover{color:#FFFFFF}
 .ot-k{position:absolute;left:32px;bottom:30px;margin:0;color:#F4EBDC;pointer-events:none}
 .ot-y .tk{margin:0;font-size:clamp(52px,min(6.6vw,14vh),128px);line-height:.92;color:#F4EBDC}
 .ot-y .lead{margin:0;padding:.6em 0 1em;color:#F4EBDC}
