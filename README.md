@@ -27,7 +27,7 @@ Every change on `main` goes live on https://ilijachrchev.com by itself. Vercel b
 
 - **GitHub number and town:** they use my real contributions, saved in `source/data/github.json`.
 - **Endorsements:** the form sends the words to my database at Supabase, where nobody else can read them (`supabase/migrations`). It mails me a link, the link opens a page with a yes button, and only then the words are for everybody. Whoever wrote them gets no mail. To take one down again, empty its `accepted_at` in the table `private.wall`. The mail needs one secret in the Vault of the Supabase project, `RESEND_API_KEY`. Without it nothing is lost: the words are saved, and the mails go out once the key is there. On this computer the form only pretends.
-- **Every hour** `.github/workflows/keep-up.yml` takes over the endorsements I accepted, and once a day my new contributions. They are saved in `source/data`, so the wall stays as it is even if the database is gone one day.
+- **Every hour** `.github/workflows/keep-up.yml` takes over the endorsements I accepted, and once a day my new contributions. GitHub is often hours late with it. That is why the page also asks the database itself when it opens (`source/js/latest.js`), so an endorsement hangs there as soon as I accept it. They are saved in `source/data`, so the wall stays as it is even if the database is gone one day.
 - **The loading screen** comes first and runs on its own: `source/js/boot.js` and `source/html/loader.html` stand in the page itself, `source/js/load.js` hands over to the first screen. Keep other work out of it.
 
 ## The old site

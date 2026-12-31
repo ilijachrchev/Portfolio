@@ -15,7 +15,7 @@
 // mail programs open links by themselves, that is why nothing happens before the button is pressed
 const $ = q => document.querySelector(q), h = $('h1'), go = $('button'), token = location.hash.slice(1)
 const ask = async more => { const r = await fetch('@wall@wall_link', { method: 'POST', headers: { apikey: '@open@', 'content-type': 'application/json' }, body: JSON.stringify({ token, ...more }) }), j = await r.json(); if (!j.ok) throw new Error(r.status === 404 ? j.message : 'It did not work. Open the link again from the mail.'); return j }
-const show = j => { $('blockquote').textContent = j.words; $('blockquote').hidden = false; $('[data-name]').textContent = j.name; $('[data-by]').textContent = j.by; h.textContent = j.up ? 'It hangs' : 'On the wall?'; $('[data-note]').textContent = j.up ? 'Everybody can see it in about an hour.' : ''; go.hidden = j.up; $('a').hidden = !j.up }
+const show = j => { $('blockquote').textContent = j.words; $('blockquote').hidden = false; $('[data-name]').textContent = j.name; $('[data-by]').textContent = j.by; h.textContent = j.up ? 'It hangs' : 'On the wall?'; $('[data-note]').textContent = j.up ? 'Everybody who opens the website now sees it.' : ''; go.hidden = j.up; $('a').hidden = !j.up }
 const fail = e => { h.textContent = 'Try again'; $('[data-note]').textContent = e.message; go.disabled = false }
 ask().then(show, fail)
 go.onclick = () => { go.disabled = true; ask({ yes: true }).then(show, fail) }
